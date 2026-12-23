@@ -12,7 +12,7 @@ a{color:#2a1210;overflow-wrap:anywhere}:focus-visible{outline:3px solid #2a1210;
 <h1>小丑 QR 卡</h1><p>选小丑，下载卡片，连同链接一起发给他。</p>
 <select id="who" aria-label="选小丑"></select><p>专属链接：<a id="link" target="_blank" rel="noopener"></a></p>
 <canvas id="cv" width="1200" height="1600" role="img" aria-label="QR 卡"></canvas><button id="dl">下载卡片</button></main>
-<script src="brand.js"></script><script src="qr.js"></script><script src="clowns.js?v=4"></script><script src="card.js?v=4"></script>
+<script src="brand.js"></script><script src="qr.js"></script><script src="clowns.js?v=5"></script><script src="card.js?v=5"></script>
 <script>
 const $ = i => document.getElementById(i), g = $('cv').getContext('2d');
 for (const c of CLOWNS) $('who').add(new Option(c.name, c.code));

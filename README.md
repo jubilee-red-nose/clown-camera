@@ -13,5 +13,6 @@ Daniel（Jubilee Red Nose）做来送给其他小丑的。跟 Jubi 自己的相�
 | 小丑 | 代号 | 日期 | 状态 |
 |---|---|---|---|
 | KaKa Clown | kaka | 2026-12-23 | 已上线（KaKa 同意公开艺名、电话和造型） |
+| Uncle Sunday | uncle-sunday | 2026-12-23 | 已上线（同意公开艺名、logo、造型和电话） |
 
 人脸识别用 [Human](https://github.com/vladmandic/human)（MIT，见 `LICENSE-human.txt`），QR code 用 qrcode-generator（MIT）。
