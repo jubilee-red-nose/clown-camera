@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>小丑 QR 卡</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=ZCOOL+KuaiLe&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 20px 48px;background:#0b3035;color:#fbf1e2;font:17px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:420px;margin:0 auto;display:grid;gap:16px}h1{font-size:26px;margin:0}p{margin:0}
+select,button{font:inherit;min-height:50px;width:100%;border-radius:12px;border:1px solid rgba(251,241,226,.34);background:#06191c;color:#fbf1e2;padding:8px 14px}
+button{background:#d9141c;border-color:#d9141c;color:#fff;font-weight:700;cursor:pointer}canvas{width:100%;height:auto;border-radius:12px}
+a{color:#fbf1e2;overflow-wrap:anywhere}:focus-visible{outline:3px solid #fbf1e2;outline-offset:3px}
+</style></head><body><main>
+<h1>小丑 QR 卡</h1><p>选小丑，下载卡片，连同链接一起发给他。</p>
+<select id="who" aria-label="选小丑"></select><p>专属链接：<a id="link" target="_blank" rel="noopener"></a></p>
+<canvas id="cv" width="1200" height="1600" role="img" aria-label="QR 卡"></canvas><button id="dl">下载卡片</button></main>
+<script src="brand.js"></script><script src="qr.js"></script><script src="clowns.js?v=3"></script><script src="card.js?v=3"></script>
+<script>
+const $ = i => document.getElementById(i), g = $('cv').getContext('2d');
+for (const c of CLOWNS) $('who').add(new Option(c.name, c.code));
+const asked = new URLSearchParams(location.search).get('c'); if (CLOWNS.some(c => c.code === asked)) $('who').value = asked;
+function draw() {
+  const who = Card.find($('who').value), url = new URL('./?c=' + who.code, location.href).href;
+  $('link').textContent = $('link').href = url;
+  g.fillStyle = '#fbf1e2'; g.fillRect(0, 0, 1200, 1600); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (who.img) Card.contain(g, who.img, 150, 80, 900, 230); else { g.fillStyle = '#d9141c'; Card.fit(g, who.name, 600, 195, 150, 1000); }
+  g.fillStyle = '#2a1210'; Card.fit(g, '扫一扫，戴上红鼻子', 600, 390, 78, 1040); Card.fit(g, 'Scan for a red nose photo · Imbas untuk gambar', 600, 470, 40, 1040);
+  Card.drawQR(g, 160, 540, 880, Card.matrix(url));
+  g.fillStyle = '#2a1210'; Card.fit(g, 'WhatsApp ' + who.phone, 600, 1488, 56, 1040); g.fillStyle = '#6d5a55'; Card.fit(g, 'by Jubilee Red Nose', 600, 1555, 28, 600);
+}
+const go = () => Card.ready(Card.find($('who').value)).then(draw);
+$('who').onchange = go; go(); document.fonts?.load('600 20px Fredoka').then(() => document.fonts.load('20px "ZCOOL KuaiLe"', '扫一扫，戴上红鼻子')).then(go).catch(() => {});
+$('dl').onclick = () => $('cv').toBlob(b => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: $('who').value + '-qr.png' }); a.click(); });
+</script></body></html>

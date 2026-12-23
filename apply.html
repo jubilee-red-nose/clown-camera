@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>小丑专属红鼻子相机</title>
+<meta name="description" content="给小丑的免费红鼻子相机：客人拍照戴上红鼻子，相片印上你的艺名和预约 QR code。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--sun:#0b3035;--ink:#06191c;--ivory:#fbf1e2;--soft:#c9d3cd;--red:#d9141c;--line:rgba(251,241,226,.34);
+--velvet:linear-gradient(180deg,rgba(3,14,16,.5),rgba(3,14,16,0) 22%,rgba(3,14,16,0) 50%,var(--sun) 100%),repeating-linear-gradient(90deg,#072327 0,#0d3d43 14px,#17575e 25px,#0f444a 34px,#082a2f 47px,#061f23 54px,#0c3a40 66px,#134c53 74px,#072327 88px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sun);color:var(--ivory);font:17px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.stage{background:var(--velvet);padding:14px 0 44px}
+.lang{display:flex;justify-content:flex-end;gap:4px;margin-bottom:22px}
+.lang button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:var(--ivory);cursor:pointer}
+.lang [aria-pressed=true]{background:rgba(3,16,18,.7)}
+.hero{display:grid;gap:28px;align-items:center}
+h1,h2{font-family:"Fredoka","ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+:lang(en) h1,:lang(en) h2,:lang(ms) h1,:lang(ms) h2{font-weight:600}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:30px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:36em}.hero p{margin-top:16px;font-size:18px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.try{margin-top:14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input:not([type=checkbox]){font:inherit;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#06191c;color:var(--ivory)}
+input::placeholder{color:#93a5a2}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{font:inherit;font-weight:700;min-height:52px;padding:12px 24px;border-radius:26px;border:1px solid var(--line);background:rgba(3,16,18,.7);color:var(--ivory);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.main{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+section{padding:44px 0 0}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}
+li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+li::before{content:counter(n);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 21px/1 "Fredoka",sans-serif;color:#fff;background:radial-gradient(circle at 36% 28%,#ff6a5c,#d9141c 42%,#8c0610)}
+li b{display:block}li span{color:var(--soft)}
+form{display:grid;gap:18px;max-width:520px}
+.ok{display:grid;grid-template-columns:26px 1fr;gap:12px;font-weight:400;margin:0;align-items:start;cursor:pointer}
+.ok input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red)}
+.note{color:var(--soft);font-size:15px}
+footer{margin-top:52px;padding:18px 0 28px;border-top:1px solid rgba(251,241,226,.16);font-size:14px;color:var(--soft)}
+@media(min-width:820px){.hero{grid-template-columns:5fr 6fr;gap:52px}.stage{padding-bottom:64px}.two{display:grid;grid-template-columns:5fr 6fr;gap:52px}}
+</style></head><body>
+<div class="stage"><div class="wrap">
+ <div class="lang" id="lang"><button data-v="zh">中文</button><button data-v="en">English</button><button data-v="ms">Melayu</button></div>
+ <div class="hero">
+  <div><h1 data-t="h1"></h1><p data-t="lead"></p>
+   <div class="try"><label for="name" data-t="yourname"></label><input id="name" type="text" maxlength="24" autocomplete="off"></div>
+   <div class="btns"><a class="btn main" href="#apply" data-t="apply"></a><a class="btn" href="./?c=demo" data-t="demo"></a></div></div>
+  <canvas id="photo" width="1200" height="900" role="img"></canvas>
+ </div>
+</div></div>
+<div class="wrap"><div class="two">
+ <section><h2 data-t="howh"></h2><ol>
+  <li><div><b data-t="s1"></b><span data-t="s1b"></span></div></li>
+  <li><div><b data-t="s2"></b><span data-t="s2b"></span></div></li>
+  <li><div><b data-t="s3"></b><span data-t="s3b"></span></div></li></ol></section>
+ <section id="apply"><h2 data-t="applyh"></h2><p data-t="applyp"></p>
+  <form id="form">
+   <div><label for="fname" data-t="fname"></label><input id="fname" type="text" maxlength="24" required autocomplete="off"></div>
+   <div><label for="fphone" data-t="fphone"></label><input id="fphone" type="tel" maxlength="20" required placeholder="012-345 6789" pattern="[0-9+ \-]{9,20}"></div>
+   <div><label for="fsocial" data-t="fsocial"></label><input id="fsocial" type="text" maxlength="40" autocomplete="off" placeholder="@"></div>
+   <label class="ok"><input id="fok" type="checkbox" required><span data-t="fok"></span></label>
+   <button class="btn main" data-t="send"></button><p class="note" data-t="after"></p>
+  </form></section>
+</div>
+<section><h2 data-t="privh"></h2><p data-t="priv"></p></section>
+<footer>by Jubilee Red Nose</footer></div>
+
+<script src="brand.js"></script><script src="qr.js"></script><script src="clowns.js?v=3"></script><script src="card.js?v=3"></script><script src="shapes.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+/* ---------- 想改字，就改这里 ---------- */
+const TEXT = {
+ zh: { title:'小丑专属红鼻子相机', h1:'让每位客人都戴上你的红鼻子', lead:'客人用手机拍照，每张脸都会出现红鼻子。相片上印着你的艺名、电话和预约 QR code，他们一分享，就是在帮你宣传。', yourname:'打上你的艺名，看看相片的样子', sample:'小丑 Momo', apply:'免费申请', demo:'试拍一张',
+  howh:'怎么用', s1:'申请', s1b:'填艺名和 WhatsApp 号码，有 logo 也可以给我们。', s2:'拿到你的链接和 QR code', s2b:'打印出来放在活动现场，或发给客人。不用下载 app。', s3:'客人拍照、分享', s3b:'看到相片的人，扫码就能直接 WhatsApp 你。',
+  applyh:'申请你的相机', applyp:'第一批开放 3 位小丑，免费使用。', fname:'艺名', fphone:'WhatsApp 号码', fsocial:'社交账号（可不填）', fok:'我同意把艺名、电话、社交账号和 logo 公开放在相机和相片上。', send:'用 WhatsApp 送出申请', after:'按下后会打开 WhatsApp，资料已经写好，你按发送就可以。有 logo 就在对话里一起传。',
+  privh:'相片不会上传', priv:'找脸和戴红鼻子都在客人自己的手机里完成，我们收不到相片。拍小孩之前，请先问过家长。',
+  strip:'WhatsApp 预约', alt:'示范相片：三个人戴着红鼻子，相片上有小丑的艺名、电话和 QR code', msg:(n,p,s)=>`你好，我想申请小丑专属红鼻子相机。\n艺名：${n}\nWhatsApp：${p}\n社交账号：${s||'没有'}\n我同意公开以上资料。` },
+ en: { title:'A Red Nose Camera for Clowns', h1:'Put your red nose on every guest', lead:'Guests take a photo and every face gets a red nose. Your stage name, phone number and booking QR code are on the photo, so each share promotes you.', yourname:'Type your stage name to see it on the photo', sample:'Clown Momo', apply:'Apply for free', demo:'Try the camera',
+  howh:'How it works', s1:'Apply', s1b:'Give us your stage name and WhatsApp number, plus a logo if you have one.', s2:'Get your own link and QR code', s2b:'Print it for your show or send it to guests. There is no app to install.', s3:'Guests take photos and share', s3b:'Anyone who sees the photo can scan it and WhatsApp you directly.',
+  applyh:'Apply for your camera', applyp:'The first round is open to 3 clowns, free of charge.', fname:'Stage name', fphone:'WhatsApp number', fsocial:'Social account (optional)', fok:'I agree to show my stage name, phone number, social account and logo publicly on the camera and photos.', send:'Send application on WhatsApp', after:'This opens WhatsApp with your details filled in. Press send, and add your logo in the chat if you have one.',
+  privh:'Photos are never uploaded', priv:'Face finding and the red nose both run on the guest’s own phone. We never receive the photos. Please ask parents before photographing children.',
+  strip:'Book on WhatsApp', alt:'Sample photo: three people with red noses, with the clown’s stage name and QR code on it', msg:(n,p,s)=>`Hi, I would like to apply for a clown red nose camera.\nStage name: ${n}\nWhatsApp: ${p}\nSocial: ${s||'none'}\nI agree to show these details publicly.` },
+ ms: { title:'Kamera Hidung Merah untuk Badut', h1:'Pakaikan hidung merah anda pada setiap tetamu', lead:'Tetamu ambil gambar dan setiap muka akan dapat hidung merah. Nama pentas, nombor telefon dan kod QR tempahan anda ada pada gambar, jadi setiap perkongsian mempromosikan anda.', yourname:'Taip nama pentas anda untuk lihat pada gambar', sample:'Badut Momo', apply:'Mohon percuma', demo:'Cuba kamera',
+  howh:'Cara guna', s1:'Mohon', s1b:'Beri nama pentas dan nombor WhatsApp, serta logo jika ada.', s2:'Terima pautan dan kod QR anda', s2b:'Cetak untuk majlis atau hantar kepada tetamu. Tidak perlu pasang aplikasi.', s3:'Tetamu ambil gambar dan kongsi', s3b:'Sesiapa yang nampak gambar boleh imbas dan terus WhatsApp anda.',
+  applyh:'Mohon kamera anda', applyp:'Pusingan pertama dibuka untuk 3 badut, percuma.', fname:'Nama pentas', fphone:'Nombor WhatsApp', fsocial:'Akaun media sosial (tidak wajib)', fok:'Saya setuju nama pentas, nombor telefon, akaun sosial dan logo saya dipaparkan secara terbuka pada kamera dan gambar.', send:'Hantar permohonan di WhatsApp', after:'WhatsApp akan dibuka dengan maklumat anda sedia diisi. Tekan hantar, dan sertakan logo dalam sembang jika ada.',
+  privh:'Gambar tidak dimuat naik', priv:'Pengesanan muka dan hidung merah berjalan dalam telefon tetamu sendiri. Kami tidak menerima gambar itu. Sila minta izin ibu bapa sebelum mengambil gambar kanak-kanak.',
+  strip:'Tempah di WhatsApp', alt:'Contoh gambar: tiga orang memakai hidung merah, dengan nama badut dan kod QR', msg:(n,p,s)=>`Hai, saya ingin memohon kamera hidung merah untuk badut.\nNama pentas: ${n}\nWhatsApp: ${p}\nMedia sosial: ${s||'tiada'}\nSaya setuju maklumat ini dipaparkan secara terbuka.` }
+};
+let lang = /^ms/i.test(navigator.language) ? 'ms' : /^en/i.test(navigator.language) ? 'en' : 'zh';
+
+/* ---------- 示范相片：三张画出来的脸，戴上真的红鼻子 ---------- */
+const g = $('photo').getContext('2d'), W = 1200, H = 900;
+const PEOPLE = [   // 位置、大小、肤色、头发、衣服
+ { x:285, y:430, r:128, skin:'#e9b48c', hair:'#2b1a16', top:'#f2b632', long:true },
+ { x:905, y:400, r:142, skin:'#b97a50', hair:'#191312', top:'#2f6fb0' },
+ { x:600, y:520, r:106, skin:'#f0c29c', hair:'#3a211a', top:'#4f9d69', hat:true } ];
+const disc = (x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+function person({ x, y, r, skin, hair, top, long, hat }) {
+  if (long) { g.fillStyle = hair; g.beginPath(); g.roundRect(x - r * 1.12, y - r * .7, r * 2.24, r * 2.2, r * .7); g.fill(); }
+  g.fillStyle = top; g.beginPath(); g.roundRect(x - r * 1.45, y + r * 1.2, r * 2.9, r * 4, r * .8); g.fill();
+  g.fillStyle = skin; g.fillRect(x - r * .32, y + r * .7, r * .64, r * .75);
+  disc(x - r, y + r * .1, r * .2, r * .26, skin); disc(x + r, y + r * .1, r * .2, r * .26, skin);
+  disc(x, y - r * .16, r * 1.06, r * 1.08, hair); disc(x, y + r * .12, r * .96, r * 1.02, skin);
+  g.save(); g.beginPath(); g.ellipse(x, y + r * .12, r * .97, r * 1.03, 0, 0, 7); g.clip(); disc(x + r * .25, y - r * .98, r * 1.25, r * .62, hair); g.restore();
+  g.strokeStyle = '#2a1512'; g.lineWidth = r * .075; g.lineCap = 'round';
+  for (const s of [-1, 1]) { g.beginPath(); g.arc(x + s * r * .4, y + r * .06, r * .16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  g.fillStyle = '#7a1f1d'; g.beginPath(); g.arc(x, y + r * .56, r * .36, 0, Math.PI); g.closePath(); g.fill();
+  g.fillStyle = '#fff'; g.fillRect(x - r * .3, y + r * .56, r * .6, r * .09);
+  if (hat) { g.fillStyle = '#d9141c'; g.beginPath(); g.moveTo(x - r * .6, y - r * .85); g.lineTo(x + r * .1, y - r * 2.25); g.lineTo(x + r * .68, y - r * .8); g.fill(); disc(x + r * .1, y - r * 2.25, r * .17, r * .17, '#ffd45a'); }
+}
+function draw() {
+  const typed = $('name').value.trim() || TEXT[lang].sample;
+  g.fillStyle = '#f6d9a8'; g.fillRect(0, 0, W, H); g.fillStyle = '#efc98c'; g.fillRect(0, 610, W, H - 610);
+  for (const [x, y, c] of [[95,150,'#d9141c'],[1110,130,'#4f9d69'],[1035,70,'#f2b632'],[185,75,'#2f6fb0']]) { g.strokeStyle = 'rgba(42,18,16,.4)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y + 60); g.lineTo(x + 6, y + 400); g.stroke(); disc(x, y, 52, 62, c); disc(x - 17, y - 22, 10, 15, 'rgba(255,255,255,.5)'); }
+  const flags = 12; for (let i = 0; i < flags; i++) { const a = 330 + i * 45, sag = Math.sin((i + .5) / flags * Math.PI) * 36; g.fillStyle = ['#d9141c','#2f6fb0','#fff','#4f9d69'][i % 4]; g.beginPath(); g.moveTo(a, 40 + sag); g.lineTo(a + 40, 40 + sag); g.lineTo(a + 20, 88 + sag); g.fill(); }
+  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip();
+  for (const p of PEOPLE) person(p);
+  for (const p of PEOPLE) { const n = { x: p.x, y: p.y + p.r * .27, r: p.r * .42, side: -.5, lum: 1, f: [0, 0, 1], u: [0, 1, 0] }; if (!Nose3D.draw?.(g, n, 1, 'small')) disc(n.x, n.y, n.r * .64, n.r * .64, '#d9141c'); }
+  g.restore();
+  Card.drawPromo(g, W, H, 235, { code: 'x', name: typed, phone: '012-345 6789', rows: ROWS }, TEXT[lang].strip);
+}
+const ROWS = Card.matrix(new URL('./?c=demo', location.href).href.slice(0, 90));   // 示范 QR：打开试拍版
+
+function words() {
+  document.documentElement.lang = lang; document.title = TEXT[lang].title;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = TEXT[lang][e.dataset.t];
+  for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.v === lang);
+  $('name').placeholder = TEXT[lang].sample; $('photo').setAttribute('aria-label', TEXT[lang].alt); draw();
+}
+$('lang').onclick = e => { if (e.target.dataset.v) { lang = e.target.dataset.v; words(); } };
+let own = false; $('fname').oninput = () => own = true;
+$('name').oninput = () => { if (!own) $('fname').value = $('name').value; draw(); };
+$('form').onsubmit = e => {
+  e.preventDefault(); const v = i => $(i).value.trim();
+  window.open(Card.wa(Card.JUBI, TEXT[lang].msg(v('fname'), v('fphone'), v('fsocial'))), '_blank', 'noopener');
+};
+words(); document.fonts?.load('600 20px Fredoka').then(() => document.fonts.load('20px "ZCOOL KuaiLe"', '小丑预约')).then(draw).catch(() => {});
+</script></body></html>
