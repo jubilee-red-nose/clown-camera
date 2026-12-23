@@ -69,6 +69,8 @@ void main(){
     gl.viewport(0, 0, s, s); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform3fv(u.F, F); gl.uniform3fv(u.U, up); gl.uniform1f(u.kind, KINDS.indexOf(kind)); gl.uniform1f(u.side, side); gl.uniform1f(u.lum, (n.lum ?? 1) ** 1.6); gl.uniform1f(u.px, 2 * SIZE / s * 1.2);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const mid = new Uint8Array(4); gl.readPixels(s >> 1, s >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, mid);
+    if (gl.isContextLost() || mid[3] < 200) return false;   // 画不出来，就改用 nose.js 的平面画法
     // 影子落在脸上
     const R = r * (kind === 'small' ? .64 : kind === 'point' ? .86 : 1);
     const shade = (x, y, rad, a) => { const q = ctx.createRadialGradient(x, y, rad * .3, x, y, rad); q.addColorStop(0, `rgba(40,8,4,${a})`); q.addColorStop(.55, `rgba(40,8,4,${a * .6})`); q.addColorStop(1, 'rgba(40,8,4,0)'); ctx.fillStyle = q; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); };

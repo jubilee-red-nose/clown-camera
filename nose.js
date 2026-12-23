@@ -47,10 +47,16 @@ window.fetch = (url, init) => {
 };
 const off = { enabled: false };
 let human, loading;
+// 手机的图形功能偶尔会启动失败：先用 webgl，失败就重试一次，再不行就用 cpu（比较慢，但一定能用）
+const WAYS = ['webgl', 'webgl', 'cpu']; let way = 0;
+async function steady(job) {
+  for (;;) try { await load(); return await job(); }
+  catch (e) { if (way >= WAYS.length - 1) throw e; console.warn('换方法重试', WAYS[++way], e); loading = null; await new Promise(r => setTimeout(r, 300)); }
+}
 function load() {
   return loading ||= (async () => {
     human = new Human.Human({
-      backend: 'webgl', modelBasePath: HOST, cacheModels: false, debug: false, warmup: 'none', cacheSensitivity: 0,
+      backend: WAYS[way], modelBasePath: HOST, cacheModels: false, debug: false, warmup: 'none', cacheSensitivity: 0,
       filter: off, gesture: off, body: off, hand: off, object: off, segmentation: off,
       face: { enabled: true, detector: { modelPath: 'blazeface.json', maxDetected: 10, minConfidence: 0.3, rotation: true, skipFrames: 0, skipTime: 0 },
         mesh: { enabled: true, modelPath: 'facemesh.json' }, attention: off, iris: off, description: off, emotion: off, antispoof: off, liveness: off, gear: off }
@@ -209,7 +215,7 @@ async function openCam() {
     stop();
     const got = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
     stream = got; video.srcObject = got; await video.play();
-    say('ready'); await load();
+    say('ready'); await steady(async () => find(newCanvas(256, 256)));
     show('live'); say('look'); loop(got);
   } catch (e) {
     console.warn(e);
@@ -241,7 +247,7 @@ async function use(c) {   // 处理一张相片
   photo = c; noses = []; show('edit'); render(); $('save').disabled = true; say('ready');
   await new Promise(r => setTimeout(r, 30));
   try {
-    await load(); if (photo === c) say('finding', 5); const found = await findAll(c, p => photo === c && say('finding', p)); if (photo !== c) return;
+    const found = await steady(() => { if (photo === c) say('finding', 5); return findAll(c, p => photo === c && say('finding', p)); }); if (photo !== c) return;
     const x = c.getContext('2d'); found.forEach(n => light(x, n)); noses = found;
     found.length ? say('found', found.length) : say('none');
   } catch (e) { console.warn(e); if (photo !== c) return; say('manual'); }
