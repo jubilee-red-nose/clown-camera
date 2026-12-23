@@ -153,8 +153,8 @@ function show(m) { mode = m; for (const i of ['home', 'live', 'edit']) $(i).hidd
 function poster() {   // 开始画面：舞台灯下的一颗红鼻子
   view.width = view.height = 900; g.clearRect(0, 0, 900, 900);
   const pool = (y, rx, ry, c0, c1) => { g.save(); g.translate(450, y); g.scale(1, ry / rx); const q = g.createRadialGradient(0, 0, 0, 0, 0, rx); q.addColorStop(0, c0); q.addColorStop(1, c1); g.fillStyle = q; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); };
-  pool(770, 440, 88, 'rgba(255,232,196,.55)', 'rgba(255,232,196,0)');   // 地上的灯光
-  pool(776, 270, 40, 'rgba(2,10,12,.9)', 'rgba(2,10,12,0)');            // 球的影子
+  pool(770, 440, 88, 'rgba(217,20,28,.1)', 'rgba(217,20,28,0)');   // 地上的灯光
+  pool(776, 270, 40, 'rgba(42,18,16,.42)', 'rgba(42,18,16,0)');            // 球的影子
   const [r, down] = { round: [270, 1], small: [300, .64], point: [205, .9], glitter: [270, 1] }[shape];
   const n = { x: 450, y: 768 - r * down, r, side: -.7, lum: 1.06, f: [0, 0, 1], u: [0, 1, 0], bare: true };
   drawNose(g, n, 1, shape);
@@ -331,10 +331,10 @@ window.claude?.use?.('permissions').then(async p => { if (await p?.state?.('came
 
 function head() {   // 最上面的 logo；小丑版换成他的 logo 或艺名
   const c = $('logo'), x = c.getContext('2d');
-  if (!who.code) { c.width = Math.round(BRAND.W / 2); c.height = BRAND.H / 2; drawLogo(x, 0, 0, c.height, '#fbf1e2'); return; }
+  if (!who.code) { c.width = Math.round(BRAND.W / 2); c.height = BRAND.H / 2; drawLogo(x, 0, 0, c.height, '#2a1210'); return; }
   const H = who.img ? 380 : 200; c.width = 900; c.height = H; c.style.height = who.img ? '110px' : ''; c.setAttribute('aria-label', who.name + ' by Jubilee Red Nose');
   if (who.img) Card.contain(x, who.img, 0, 0, 900, 320);
-  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fbf1e2';
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#2a1210';
   if (!who.img) fit(x, who.name, 450, 75, 118, 880);
   fit(x, 'by Jubilee Red Nose', 450, H - 24, 40, 880);
 }

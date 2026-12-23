@@ -4,29 +4,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
-:root{color-scheme:dark;--sun:#0b3035;--ink:#06191c;--ivory:#fbf1e2;--soft:#c9d3cd;--red:#d9141c;--line:rgba(251,241,226,.34);
---velvet:linear-gradient(180deg,rgba(3,14,16,.5),rgba(3,14,16,0) 22%,rgba(3,14,16,0) 50%,var(--sun) 100%),repeating-linear-gradient(90deg,#072327 0,#0d3d43 14px,#17575e 25px,#0f444a 34px,#082a2f 47px,#061f23 54px,#0c3a40 66px,#134c53 74px,#072327 88px)}
+:root{color-scheme:light;--paper:#fbf1e2;--ink:#2a1210;--soft:#6d5a55;--red:#d9141c;--line:rgba(42,18,16,.24)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sun);color:var(--ivory);font:17px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.stage{background:var(--velvet);padding:14px 0 44px}
+.stage{padding:14px 0 44px}
 .lang{display:flex;justify-content:flex-end;gap:4px;margin-bottom:22px}
-.lang button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:var(--ivory);cursor:pointer}
-.lang [aria-pressed=true]{background:rgba(3,16,18,.7)}
+.lang button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+.lang [aria-pressed=true]{background:var(--ink);color:#fff}
 .hero{display:grid;gap:28px;align-items:center}
 h1,h2{font-family:"Fredoka","ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
 :lang(en) h1,:lang(en) h2,:lang(ms) h1,:lang(ms) h2{font-weight:600}
 h1{font-size:clamp(36px,6vw,58px)}h2{font-size:30px;margin-bottom:14px}
 p{margin:0 0 14px;max-width:36em}.hero p{margin-top:16px;font-size:18px}
-canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(42,18,16,.2)}
 .try{margin-top:14px}
 label{display:block;font-weight:700;margin-bottom:6px}
-input:not([type=checkbox]){font:inherit;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#06191c;color:var(--ivory)}
-input::placeholder{color:#93a5a2}
+input:not([type=checkbox]){font:inherit;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input::placeholder{color:#7d6c67}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{font:inherit;font-weight:700;min-height:52px;padding:12px 24px;border-radius:26px;border:1px solid var(--line);background:rgba(3,16,18,.7);color:var(--ivory);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.btn{font:inherit;font-weight:700;min-height:52px;padding:12px 24px;border-radius:26px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
 .main{background:var(--red);border-color:var(--red);color:#fff}
-:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 section{padding:44px 0 0}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:18px}
 li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
@@ -36,7 +35,7 @@ form{display:grid;gap:18px;max-width:520px}
 .ok{display:grid;grid-template-columns:26px 1fr;gap:12px;font-weight:400;margin:0;align-items:start;cursor:pointer}
 .ok input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red)}
 .note{color:var(--soft);font-size:15px}
-footer{margin-top:52px;padding:18px 0 28px;border-top:1px solid rgba(251,241,226,.16);font-size:14px;color:var(--soft)}
+footer{margin-top:52px;padding:18px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 @media(min-width:820px){.hero{grid-template-columns:5fr 6fr;gap:52px}.stage{padding-bottom:64px}.two{display:grid;grid-template-columns:5fr 6fr;gap:52px}}
 </style></head><body>
 <div class="stage"><div class="wrap">
@@ -65,7 +64,7 @@ footer{margin-top:52px;padding:18px 0 28px;border-top:1px solid rgba(251,241,226
 <section><h2 data-t="privh"></h2><p data-t="priv"></p></section>
 <footer>by Jubilee Red Nose</footer></div>
 
-<script src="brand.js"></script><script src="qr.js"></script><script src="clowns.js?v=3"></script><script src="card.js?v=3"></script><script src="shapes.js"></script>
+<script src="brand.js"></script><script src="qr.js"></script><script src="clowns.js?v=4"></script><script src="card.js?v=4"></script><script src="shapes.js"></script>
 <script>
 const $ = i => document.getElementById(i);
 /* ---------- 想改字，就改这里 ---------- */
