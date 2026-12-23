@@ -10,4 +10,5 @@ window.CLOWNS = [
   { code: 'demo', name: 'Clown Demo', phone: '016-323 4624', social: '@clowndemo', logo: '' },
   { code: 'kaka', name: 'KaKa Clown', phone: '017-233 3456', social: '@KaKa_Clown', logo: 'logos/kaka.png', figure: 'logos/kaka-mascot.png' },
   { code: 'uncle-sunday', name: 'Uncle Sunday', phone: '011-1058 9679', social: '', logo: 'logos/uncle-sunday.png', figure: 'logos/uncle-sunday-mascot.png' },
+  { code: 'snowball', name: 'Snowball de Clown', phone: '016-951 8981', social: '', logo: '', figure: 'logos/snowball-mascot.png' },
 ];
