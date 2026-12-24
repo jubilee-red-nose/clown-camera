@@ -16,5 +16,6 @@ Daniel（Jubilee Red Nose）做来送给其他小丑的。跟 Jubi 自己的相�
 | Uncle Sunday | uncle-sunday | 2026-12-23 | 已上线（同意公开艺名、logo、造型和电话） |
 | Snowball de Clown | snowball | 2026-12-23 | 已上线（同意公开艺名、造型和电话） |
 | Allan & Friends | allan | 2026-12-23 | 已上线（用对方自己的 logo 和官网公开的电话） |
+| Uncle Button | uncle-button | 2026-12-24 | 已上线（同意公开艺名、造型和电话） |
 
 人脸识别用 [Human](https://github.com/vladmandic/human)（MIT，见 `LICENSE-human.txt`），QR code 用 qrcode-generator（MIT）。
